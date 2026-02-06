@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rental Mobil Animatif</title>
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Custom Animations -->
+  <style>
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fadeInUp {
+      animation: fadeInUp 0.8s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="bg-gradient-to-br from-blue-100 to-indigo-200 min-h-screen">
+
+  <!-- Navbar -->
+  <nav class="bg-blue-600 text-white p-4 shadow-lg animate-fadeInUp">
+    <h1 class="text-2xl font-bold text-center tracking-wide">🚗 Rental Mobil Ceria</h1>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="text-center mt-10 animate-fadeInUp">
+    <h2 class="text-3xl font-bold mb-2">Sewa Mobil Jadi Lebih Mudah</h2>
+    <p class="text-gray-700">Cepat • Aman • Terpercaya</p>
+  </section>
+
+  <!-- Card Form -->
+  <section class="max-w-xl mx-auto mt-8 bg-white p-6 rounded-2xl shadow-xl transform transition duration-500 hover:scale-105 animate-fadeInUp">
+    <h3 class="text-xl font-semibold mb-4 text-center">Form Penyewaan</h3>
+
+    <form id="rentalForm" class="space-y-4">
+      <input type="text" name="nama" placeholder="Nama Penyewa" required
+        class="w-full p-2 border rounded focus:ring-2 focus:ring-blue-400 focus:outline-none" />
+
+      <select name="mobil" required
+        class="w-full p-2 border rounded focus:ring-2 focus:ring-blue-400">
+        <option value="">-- Pilih Mobil --</option>
+        <option value="Avanza">Avanza</option>
+        <option value="Innova">Innova</option>
+        <option value="Brio">Brio</option>
+        <option value="Fortuner">Fortuner</option>
+      </select>
+
+      <input type="date" name="tanggal" required
+        class="w-full p-2 border rounded focus:ring-2 focus:ring-blue-400" />
+
+      <input type="number" name="durasi" placeholder="Durasi (hari)" required
+        class="w-full p-2 border rounded focus:ring-2 focus:ring-blue-400" />
+
+      <button type="submit"
+        class="w-full bg-blue-600 text-white p-2 rounded-lg font-semibold transition-all duration-300 hover:bg-blue-700 hover:shadow-lg active:scale-95">
+        🚀 Kirim Data
+      </button>
+    </form>
+
+    <p id="status" class="text-center text-sm mt-3"></p>
+  </section>
+
+  <!-- Footer -->
+  <footer class="text-center mt-10 text-gray-600 animate-fadeInUp">
+    <p>© 2026 Rental Mobil | Tugas RPL</p>
+  </footer>
+
+  <!-- Script Google Spreadsheet -->
+  <script>
+  const form = document.getElementById('rentalForm');
+  const statusText = document.getElementById('status');
+
+  const scriptURL = 'https://script.google.com/macros/s/AKfycbx4iQxei_eMtAyZq7sRlGFWaUrdWKlqVlgr5EUaHXcLuaQa5Ihren3eyNhWCtsMbBgIEw/exec';
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    statusText.textContent = '⏳ Mengirim data...';
+    statusText.className = 'text-blue-600 animate-pulse';
+
+    fetch(scriptURL, {
+      method: 'POST',
+      mode: 'no-cors',
+      body: new FormData(form)
+    })
+    .then(() => {
+      statusText.textContent = '✅ Data berhasil dikirim!';
+      statusText.className = 'text-green-600';
+      form.reset();
+    })
+    .catch(() => {
+      statusText.textContent = '❌ Gagal mengirim data';
+      statusText.className = 'text-red-600';
+    });
+  });
+</script>
+
+
+</body>
+</html>
